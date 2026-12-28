@@ -21,15 +21,23 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 # Window borders: JankyBorders (https://github.com/FelixKratz/JankyBorders)
 # Colors are i3's defaults: focused #4c7899, unfocused #333333 (format 0xAARRGGBB).
 after-startup-command = [
-    'exec-and-forget /opt/homebrew/bin/borders style=round width=5.0 hidpi=on active_color=0xff4c7899 inactive_color=0xff333333'
+    'exec-and-forget /opt/homebrew/bin/borders style=round width=5.0 hidpi=on active_color=0xff4c7899 inactive_color=0xff333333',
+    # Top bar: SketchyBar (https://github.com/FelixKratz/SketchyBar), config in sketchybar/
+    'exec-and-forget sketchybar',
 ]
+
+# Tell SketchyBar when the workspace or the focused window changes
+exec-on-workspace-change = ['/bin/bash', '-c',
+    'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
+]
+on-focus-changed = ['exec-and-forget sketchybar --trigger aerospace_focus_change']
 
 # Gaps between windows, so the borders don't overlap
 gaps.inner.horizontal = 8
 gaps.inner.vertical =   8
 gaps.outer.left =       8
 gaps.outer.bottom =     8
-gaps.outer.top =        8
+gaps.outer.top =        55  # SketchyBar: 8 px from the top + 39 px high, then 8 px gap
 gaps.outer.right =      8
 
 [mode.main.binding]
