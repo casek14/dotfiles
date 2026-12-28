@@ -1,0 +1,2 @@
+# Tabs/panes come from zellij; native macOS tabs break AeroSpace tiling (AeroSpace#68)
+#command = /opt/homebrew/bin/zellij attach --create main
