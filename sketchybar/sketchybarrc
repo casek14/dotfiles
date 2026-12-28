@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# SketchyBar for AeroSpace, styled after FelixKratz's own bar:
+# https://github.com/FelixKratz/SketchyBar/discussions/47#discussioncomment-4119308
+#
+# Left:  FreeBSD logo menu | workspaces with app icons | focused app
+# Right: memory and CPU boxes | volume, battery, GitHub notifications, Homebrew updates | date and time
+#
+# Fonts (Homebrew casks): font-hack-nerd-font, font-sketchybar-app-font
+# plugins/icon_map.sh comes unchanged from the sketchybar-app-font v3.0.58 release.
+
+source "$CONFIG_DIR/colors.sh"
+source "$CONFIG_DIR/icons.sh"
+
+ITEM_DIR="$CONFIG_DIR/items"
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+FONT="Hack Nerd Font"
+
+# Floating bar, 8 px from the screen edges like the AeroSpace window gaps
+sketchybar --bar height=39 \
+                 color=$BAR_COLOR \
+                 shadow=on \
+                 position=top \
+                 sticky=on \
+                 padding_left=7 \
+                 padding_right=7 \
+                 corner_radius=9 \
+                 y_offset=8 \
+                 margin=8 \
+                 blur_radius=20
+
+sketchybar --default updates=when_shown \
+                     icon.font="$FONT:Bold:14.0" \
+                     icon.color=$ICON_COLOR \
+                     icon.padding_left=3 \
+                     icon.padding_right=3 \
+                     label.font="$FONT:Bold:13.0" \
+                     label.color=$LABEL_COLOR \
+                     label.padding_left=3 \
+                     label.padding_right=3 \
+                     background.padding_left=3 \
+                     background.padding_right=3 \
+                     background.height=26 \
+                     background.corner_radius=9 \
+                     popup.background.border_width=2 \
+                     popup.background.corner_radius=11 \
+                     popup.background.border_color=$POPUP_BORDER_COLOR \
+                     popup.background.color=$POPUP_BACKGROUND_COLOR \
+                     popup.background.shadow.drawing=on
+
+# Left
+source "$ITEM_DIR/logo.sh"
+source "$ITEM_DIR/spaces.sh"
+source "$ITEM_DIR/front_app.sh"
+
+# Right, added from the right edge inwards
+source "$ITEM_DIR/calendar.sh"
+source "$ITEM_DIR/status.sh"
+source "$ITEM_DIR/cpu.sh"
+source "$ITEM_DIR/memory.sh"
+
+# Run all item scripts once (only do this here, never in a plugin)
+sketchybar --update
