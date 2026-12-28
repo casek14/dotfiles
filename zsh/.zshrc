@@ -118,6 +118,25 @@ export GOPATH=$HOME/go
 alias k="kubectl"
 source <(kubectl completion zsh)
 
+# TFSWITCH config
+load-tfswitch() {
+  local tfswitchrc_path=".tfswitchrc"
+  local tf_detect="main.tf"
+
+  if [ -f "$tfswitchrc_path" ] || [ -f "$tf_detect" ]; then
+    tfswitch
+  fi
+
+  local envrc_path=".envrc"
+  if [ -f "$envrc_path" ]; then
+    echo "loading .envrc"
+    source .envrc
+  fi
+}
+
+add-zsh-hook chpwd load-tfswitch
+load-tfswitch
+
 # To customize prompt, run `p10k configure` or edit ~/repos/github.com/casek14/configuration/.p10k.zsh.
 [[ ! -f ~/repos/github.com/casek14/configuration/.p10k.zsh ]] || source ~/repos/github.com/casek14/configuration/.p10k.zsh
 
@@ -125,3 +144,4 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
+export REGISTRY_AUTH_FILE=$HOME/.docker/config.json
