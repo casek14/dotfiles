@@ -18,6 +18,20 @@ enable-normalization-opposite-orientation-for-nested-containers = false
 # Mouse follows focus when focused monitor changes
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
+# Window borders: JankyBorders (https://github.com/FelixKratz/JankyBorders)
+# Colors are i3's defaults: focused #4c7899, unfocused #333333 (format 0xAARRGGBB).
+after-startup-command = [
+    'exec-and-forget /opt/homebrew/bin/borders style=round width=5.0 hidpi=on active_color=0xff4c7899 inactive_color=0xff333333'
+]
+
+# Gaps between windows, so the borders don't overlap
+gaps.inner.horizontal = 8
+gaps.inner.vertical =   8
+gaps.outer.left =       8
+gaps.outer.bottom =     8
+gaps.outer.top =        8
+gaps.outer.right =      8
+
 [mode.main.binding]
     # See: https://nikitabobko.github.io/AeroSpace/goodies#open-a-new-window-with-applescript
     alt-enter = '''exec-and-forget osascript -e \
