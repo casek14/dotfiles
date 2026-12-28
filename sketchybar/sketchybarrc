@@ -15,7 +15,7 @@ ITEM_DIR="$CONFIG_DIR/items"
 PLUGIN_DIR="$CONFIG_DIR/plugins"
 FONT="Hack Nerd Font"
 
-# Floating bar, 8 px from the screen edges like the AeroSpace window gaps
+# Floating bar, 15 px from the screen edges like the AeroSpace window gaps
 sketchybar --bar height=39 \
                  color=$BAR_COLOR \
                  shadow=on \
@@ -24,9 +24,8 @@ sketchybar --bar height=39 \
                  padding_left=7 \
                  padding_right=7 \
                  corner_radius=9 \
-                 y_offset=8 \
-                 margin=8 \
-                 blur_radius=20
+                 y_offset=15 \
+                 margin=15
 
 sketchybar --default updates=when_shown \
                      icon.font="$FONT:Bold:14.0" \
