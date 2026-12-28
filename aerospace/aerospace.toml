@@ -19,9 +19,9 @@ enable-normalization-opposite-orientation-for-nested-containers = false
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
 # Window borders: JankyBorders (https://github.com/FelixKratz/JankyBorders)
-# Colors are i3's defaults: focused #4c7899, unfocused #333333 (format 0xAARRGGBB).
+# Focused: pastel orange #f5a97f like the focused workspace in SketchyBar, unfocused: no border (format 0xAARRGGBB).
 after-startup-command = [
-    'exec-and-forget /opt/homebrew/bin/borders style=round width=5.0 hidpi=on active_color=0xff4c7899 inactive_color=0xff333333',
+    'exec-and-forget /opt/homebrew/bin/borders style=round width=10.0 hidpi=on active_color=0xfff5a97f inactive_color=0x00000000',
     # Top bar: SketchyBar (https://github.com/FelixKratz/SketchyBar), config in sketchybar/
     'exec-and-forget sketchybar',
 ]
@@ -33,12 +33,12 @@ exec-on-workspace-change = ['/bin/bash', '-c',
 on-focus-changed = ['exec-and-forget sketchybar --trigger aerospace_focus_change']
 
 # Gaps between windows, so the borders don't overlap
-gaps.inner.horizontal = 8
-gaps.inner.vertical =   8
-gaps.outer.left =       8
-gaps.outer.bottom =     8
-gaps.outer.top =        55  # SketchyBar: 8 px from the top + 39 px high, then 8 px gap
-gaps.outer.right =      8
+gaps.inner.horizontal = 15
+gaps.inner.vertical =   15
+gaps.outer.left =       15
+gaps.outer.bottom =     15
+gaps.outer.top =        69  # SketchyBar: 15 px from the top + 39 px high, then 15 px gap
+gaps.outer.right =      15
 
 [mode.main.binding]
     # See: https://nikitabobko.github.io/AeroSpace/goodies#open-a-new-window-with-applescript
