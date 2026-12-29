@@ -1,0 +1,20 @@
+# This repo is public: keep secrets and machine-specific files out of it.
+# Secrets and credentials
+.env
+.env.*
+.envrc
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+*kubeconfig*
+.kube/
+
+# Machine-specific overrides (e.g. ~/.zshrc.local)
+*.local
+
+# macOS and editor leftovers
+.DS_Store
+*.swp
+*~
