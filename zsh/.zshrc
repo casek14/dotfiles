@@ -126,12 +126,8 @@ load-tfswitch() {
   if [ -f "$tfswitchrc_path" ] || [ -f "$tf_detect" ]; then
     tfswitch
   fi
-
-  local envrc_path=".envrc"
-  if [ -f "$envrc_path" ]; then
-    echo "loading .envrc"
-    source .envrc
-  fi
+  # .envrc is loaded by direnv (plugin above) only after `direnv allow`:
+  # sourcing it here would run code from any directory you cd into.
 }
 
 add-zsh-hook chpwd load-tfswitch
@@ -145,3 +141,6 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 export REGISTRY_AUTH_FILE=$HOME/.docker/config.json
+
+# Machine-specific / work settings (e.g. KUBECONFIG), not in git
+[[ ! -f ~/.zshrc.local ]] || source ~/.zshrc.local
