@@ -14,5 +14,5 @@ Config: `sketchybarrc`, `items/`, `plugins/` (this folder is symlinked to `~/.co
 - **Volume**: speaker icon by volume level.
 - **Robot**: herdr AI agents. Pink while working, yellow dot = needs input, green dot = finished. Click to jump to that agent.
 - **GitHub**: yellow dot = unread notifications (checked every 3 min). Click to open them.
-- **Package**: number of outdated Homebrew packages (local check every 30 min, no `brew update`).
+- **Package**: number of outdated Homebrew packages (local check every hour, no `brew update`).
 - **Date and time**.

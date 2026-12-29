@@ -5,7 +5,7 @@
 sketchybar --add item brew right \
            --set brew icon="$PACKAGE" \
                       padding_right=8 \
-                      update_freq=1800 \
+                      update_freq=3600 \
                       script="$PLUGIN_DIR/brew.sh" \
                                                          \
            --add item github right \
