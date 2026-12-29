@@ -148,6 +148,10 @@ gaps.outer.right =      15
     if.app-id = 'com.tinyspeck.slackmacgap'
     run = 'move-node-to-workspace 3'
 
+[[on-window-detected]]
+    if.app-id = 'com.microsoft.teams2'
+    run = 'move-node-to-workspace 3'
+
 [workspace-to-monitor-force-assignment]
     1 = ['secondary', 'built-in']   # external monitor if connected, else built-in
     2 = ['secondary', 'built-in']
