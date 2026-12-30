@@ -37,7 +37,10 @@ gaps.inner.horizontal = 15
 gaps.inner.vertical =   15
 gaps.outer.left =       15
 gaps.outer.bottom =     15
-gaps.outer.top =        69  # SketchyBar: 15 px from the top + 39 px high, then 15 px gap
+# SketchyBar: 15 px from the top + 39 px high, then 15 px gap = 69.
+# The built-in (notched) display keeps the 32 px notch strip out of the usable area even with
+# the menu bar auto-hidden, and AeroSpace measures from below it: 69 - 32 = 37.
+gaps.outer.top =        [{ monitor.built-in = 37 }, 69]
 gaps.outer.right =      15
 
 [mode.main.binding]
